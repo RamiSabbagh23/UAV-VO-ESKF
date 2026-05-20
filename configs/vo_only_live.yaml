@@ -1,0 +1,148 @@
+paths:
+  airsim_settings: "~/Documents/AirSim/settings.json"
+
+vehicle:
+  name: "Drone1"
+
+sensors:
+  use_gps: false
+  use_baro: false
+  use_mag: false
+  use_vo: true
+
+periods:
+  imu: 0.001
+  gps: 0.05
+  baro: 0.02
+  mag: 0.02
+
+initial_covariance:
+  sigma_p: 2.0
+  sigma_v: 1.0
+  sigma_theta: 0.2
+  sigma_ba: 0.2
+  sigma_bw: 0.02
+  sigma_g: 0.2
+  sigma_bvo: 0.3
+
+control:
+  mode: "manual"
+
+manual_control:
+  enable: true
+  speed: 2.0
+  yaw_speed: 30.0
+  command_duration: 0.1
+  loop_sleep: 0.02
+  record_enable: true
+  record_path: "../outputs/control/last_manual_control.yaml"
+
+  keys:
+    emergency: "esc"
+    takeoff: "t"
+    land: "l"
+    forward: "w"
+    backward: "s"
+    left: "a"
+    right: "d"
+    up: "up"
+    down: "down"
+    yaw_left: "left"
+    yaw_right: "right"
+
+automatic_control:
+  loop_sleep: 0.02
+  takeoff_on_start: true
+  startup_hover_duration: 2.0
+  finish_hover_duration: 1.0
+  land_on_finish: true
+  use_recorded_commands: false
+  recorded_commands_path: "../outputs/control/last_manual_control.yaml"
+  recorded_max_speed_mps: 3.0
+  recorded_allow_multiple_takeoffs: false
+  recorded_allow_multiple_lands: false
+  steps:
+    - name: "forward"
+      vx: 1.0
+      vy: 0.0
+      vz: 0.0
+      yaw_rate: 0.0
+      duration: 3.0
+    - name: "right"
+      vx: 0.0
+      vy: 1.0
+      vz: 0.0
+      yaw_rate: 0.0
+      duration: 3.0
+    - name: "up"
+      vx: 0.0
+      vy: 0.0
+      vz: -0.4
+      yaw_rate: 0.0
+      duration: 3.0
+    - name: "left"
+      vx: 0.0
+      vy: -1.0
+      vz: 0.0
+      yaw_rate: 0.0
+      duration: 3.0
+    - name: "down"
+      vx: 0.0
+      vy: 0.0
+      vz: 0.4
+      yaw_rate: 0.0
+      duration: 3.0
+    - name: "back"
+      vx: -1.0
+      vy: 0.0
+      vz: 0.0
+      yaw_rate: 0.0
+      duration: 3.0
+
+printing:
+  state_period: 1.0
+
+plotting:
+  airsim_enable: true
+  airsim_period: 0.2
+  max_points: 2000
+  duration: 0.35
+
+  live_enable: true
+  live_max_points: 1000
+  live_title: "Live VO Only vs Ground Truth"
+
+vo:
+  enabled: true
+  device: "cpu"
+
+  checkpoint: "../checkpoints/joint_stage2.pt"
+  camera_name: "MyFrontCamera"
+  image_height: 144
+  image_width: 256
+  flow_norm: 20.0
+  max_displacement: 4
+
+  # Standalone VO should not inherit the ESKF config's z suppression.
+  translation_scale: 1.30
+  translation_scale_xyz: [1.20, 1.0, 1.0]
+  sigma_pos_xyz_m: [0.08, 0.08, 0.12]
+
+  capture:
+    period_sec: 0.05
+    pair_dt_target_sec: 0.15
+    pair_dt_tolerance_sec: 0.05
+    buffer_size: 32
+
+  bias_compensation:
+    enabled: true
+    calibration_pairs: 2
+    max_gt_motion_m: 0.20
+
+  deadband:
+    translation_xyz_m: [0.015, 0.020, 0.020]
+    rotation_deg: 0.10
+
+  dt_guard:
+    enabled: true
+    max_dt_sec: 0.6

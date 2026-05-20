@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dlvision-vonet"
+version = "0.1.0"
+description = "Submission workspace for UAV state estimation with ESKF and learned monocular visual odometry in AirSim."
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{ name = "Rami Sabbagh" }]
+dependencies = [
+  "numpy>=1.24",
+  "opencv-python>=4.8",
+  "torch>=2.4",
+  "pandas>=2.0",
+  "Pillow>=10.0",
+  "PyYAML>=6.0",
+  "airsim>=1.8.1",
+  "pyqtgraph>=0.13",
+  "keyboard>=0.13.5",
+  "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "ruff>=0.6.0",
+  "black>=24.0.0",
+  "pytest>=8.0.0",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["vonet*", "fusionUAV*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py38"
+src = ["src", "scripts"]
+
+[tool.black]
+line-length = 120
+target-version = ["py38"]

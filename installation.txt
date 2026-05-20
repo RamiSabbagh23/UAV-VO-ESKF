@@ -1,0 +1,7 @@
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install numpy msgpack-rpc-python
+python -m pip install airsim --no-build-isolation
+python -m pip install matplotlib
+python -m pip install pyyaml
+python -m pip install pandas pillow opencv-python

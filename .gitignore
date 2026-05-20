@@ -1,0 +1,57 @@
+# ------------------------------------------------------------------
+# Third-party pretrained weights — do NOT redistribute
+# Download tartanvo_1914.pkl from the TartanVO release page and
+# place it at models/tartanvo_1914.pkl before running.
+# ------------------------------------------------------------------
+models/
+
+# ------------------------------------------------------------------
+# Trained checkpoints — too large for GitHub (>100 MB)
+# Distribute via Google Drive / Hugging Face / release assets.
+# ------------------------------------------------------------------
+checkpoints/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+.env
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Outputs (excluded from submission per README)
+outputs/
+ToPlot/
+Latex/
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

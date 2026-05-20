@@ -1,0 +1,71 @@
+logging:
+  level: INFO
+  log_file: logs/data_collection.log
+
+airsim:
+  ip: 127.0.0.1
+  port: 41451
+  vehicle_name: Drone1
+  camera_name: MyFrontCamera
+  # Target frame cadence in AirSim-sim-time (collector now gates by AirSim timestamps).
+  image_rate: 15.0
+
+collection:
+  output_dir: outputs/datasets
+  # true: delete output_dir before collection starts.
+  # false: keep existing episodes and append new episode_NNNNNN folders.
+  clear_existing_data: false
+  # Number of episodes to collect in this run.
+  num_episodes: 165
+  max_duration_per_episode: 20.0
+  enforce_maneuver_coverage: true
+  maneuver_types:
+    # - hover
+    - straight_line_slow
+    - straight_line_fast
+    - forward_motion
+    - lateral_motion
+    - pitch_excitation
+    - roll_excitation
+    - pitch_roll_coupled
+    - curved_motion_slow
+    - curved_motion_fast
+    - vertical_ascent
+    - vertical_descent
+    # - yaw_in_place
+    # - yaw_while_translating
+    # - mixed_transition
+  shuffle_maneuver_schedule: true
+  random_seed: 99
+  # Keep maneuver direction signs consistent across episodes:
+  # - canonical: fixed canonical signs for ambiguous maneuvers
+  # - balanced: alternate positive/negative directions across episodes
+  # - random: random per-episode sign selection
+  maneuver_direction_policy: canonical
+
+  max_velocity_mps: 3.0
+  max_angular_velocity_deg: 50.0
+  # Motion commands are issued on simulation-time cadence.
+  command_period_sec: 0.05
+  # Use drone/body-frame velocity commands so camera-frame labels stay direction-consistent.
+  command_frame: body
+  linear_accel_limit_mps2: 3.0
+  vertical_accel_limit_mps2: 2.0
+  yaw_accel_limit_degps2: 45.0
+  use_roll_pitch_commands: false
+  max_roll_pitch_deg: 20.0
+  roll_pitch_accel_limit_degps: 60.0
+  planar_altitude_hold: false
+  takeoff_altitude_m: -2.0
+  # Randomize episode start pose to avoid collecting the same scene repeatedly.
+  randomize_start_pose: true
+  # XY offset radius cap (meters). Collector enforces hard maximum of 10.0 m.
+  start_xy_jitter_m: 10.0
+  # Random initial yaw offset in degrees (+/- range).
+  start_yaw_jitter_deg: 180.0
+
+  # Required for stage-1 paper-consistent supervision.
+  capture_ground_truth_flow: true
+  # AirSim on this build does not return 2-channel flow vectors via ImageType.OpticalFlow.
+  # Use depth+pose and synthesize dense GT flow during preprocessing.
+  flow_supervision_mode: depth_pose

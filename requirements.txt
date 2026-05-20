@@ -1,0 +1,11 @@
+numpy>=1.24
+opencv-python>=4.8
+torch>=2.4
+pandas>=2.0
+Pillow>=10.0
+PyYAML>=6.0
+airsim>=1.8.1
+pyqtgraph>=0.13
+keyboard>=0.13.5
+matplotlib>=3.7
+

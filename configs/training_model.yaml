@@ -1,0 +1,67 @@
+logging:
+  level: INFO
+  log_file: outputs/training/V9/train.log
+
+dataset:
+  train_manifest: outputs/datasets/processed/train/pairs.csv
+  val_manifest: outputs/datasets/processed/val/pairs.csv
+  # Match AirSim camera settings (MyFrontCamera): 256x144.
+  image_height: 144
+  image_width: 256
+
+augmentation:
+  rcr:
+    enabled: true
+    max_scale: 1.3
+
+model:
+  flow_norm: 20.0
+  pwc:
+    max_displacement: 4
+    # Set this to an available pretrained PWC-Net checkpoint.
+    pretrained_checkpoint: models/tartanvo_1914.pkl
+    require_pretrained: true
+
+training:
+  # Small-sample pipeline validation run (not final training schedule).
+  output_dir: outputs/training/V9
+  device: cuda
+  resume: false
+  resume_checkpoint: ""
+  num_workers: 0
+  flow_loss_weight: 0.5
+  pose_trans_weight: 3.5
+  pose_rot_weight: 1.0
+  pose_trans_min_norm_m: 0.01
+  pose_trans_scale_weight: 0.3
+  pose_trans_scale_huber_beta_m: 0.05
+  pose_trans_dir_loss_type: smooth_l1
+  pose_trans_dir_huber_beta: 0.10
+  pose_rot_loss_type: smooth_l1
+  pose_rot_huber_beta_rad: 0.03
+  grad_clip_norm: 1.0
+
+  stage1:
+    enabled: true
+    name: stage1_pose_pretrain
+    max_steps: 3000
+    batch_size: 128
+    learning_rate: 0.00005
+    weight_decay: 0.00001
+    lr_decay_gamma: 0.9
+    log_every: 20
+
+  stage2:
+    enabled: true
+    name: stage2_joint_train
+    max_steps: 1200
+    batch_size: 24
+    learning_rate: 0.00002
+    weight_decay: 0.00005
+    lr_decay_gamma: 0.5
+    log_every: 20
+
+evaluation:
+  run_after_stage1: true
+  run_after_stage2: true
+  batch_size: 8

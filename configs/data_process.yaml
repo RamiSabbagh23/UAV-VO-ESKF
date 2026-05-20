@@ -1,0 +1,56 @@
+logging:
+  level: INFO
+  log_file: logs/data_preprocess.log
+
+dataset:
+  input_dir: outputs/datasets
+  output_dir: outputs/datasets/processed
+
+validation:
+  validate_first: true
+
+preprocessing:
+  show_progress_bar: true
+  # true: exhaustive motion-balanced val split search (can be very slow on many episodes).
+  # false: fast random split after shuffle (recommended for large datasets).
+  use_exhaustive_motion_balanced_split: false
+  stride: 1
+  train_split: 0.9
+  split_mode: episode
+  random_seed: 99
+  min_episode_samples: 10
+  min_val_episodes: 1
+  exclude_collision_episodes: false
+  # Tiny-motion filter on GT relative translation norm ||t_gt|| (meters).
+  min_translation_norm_m: 0.02
+  # Legacy alias kept for backward compatibility.
+  # Disable relative-motion filtering (keep all valid consecutive pairs).
+  min_rel_translation_m: 0.0
+  max_rel_translation_m: 0.0
+  max_rel_rotation_deg: 0.0
+  # Disable per-episode direction-pair thresholding in validation.
+  min_direction_pairs_per_episode: 0
+
+  # Match current AirSim camera capture settings (MyFrontCamera).
+  image_height: 144
+  image_width: 256
+
+  # Required to match stage-1 ground-truth-flow pretraining.
+  require_ground_truth_flow: true
+  # Prefer camera-center relative pose labels when available in frames.csv.
+  prefer_camera_pose_labels: true
+  # Build GT flow from episode flow files, depth+pose, or auto fallback.
+  flow_supervision_mode: auto
+  # Valid depth range (meters) when synthesizing flow from depth+pose.
+  min_depth_m: 0.1
+  max_depth_m: 200.0
+  # Guard against projection singularities when X approaches zero.
+  min_projected_x_m: 0.05
+
+  # Kept for backward compatibility with previous configs.
+  sequence_length: 2
+  input_mode: optical_flow
+  flow_clip: 60.0
+  flow_normalize: true
+  flow_params:
+    invert_y: false

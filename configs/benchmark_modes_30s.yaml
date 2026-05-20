@@ -1,0 +1,76 @@
+mission:
+  takeoff_target_z_m: -1.5
+  takeoff_timeout_s: 8.0
+  settle_sec: 1.0
+  loop_sleep_sec: 0.005
+  gt_resample_dt_sec: 0.05
+  gt_match_max_deviation_m: 0.75
+  max_attempts_per_mode: 3
+
+  steps:
+    - name: "forward_x"
+      mode: "velocity"
+      vx: 1.0
+      vy: 0.0
+      vz: 0.0
+      yaw_rate: 0.0
+      duration: 6.0
+    - name: "right_y"
+      mode: "velocity"
+      vx: 0.0
+      vy: 1.0
+      vz: 0.0
+      yaw_rate: 0.0
+      duration: 6.0
+    - name: "up_z"
+      mode: "velocity"
+      vx: 0.0
+      vy: 0.0
+      vz: -0.5
+      yaw_rate: 0.0
+      duration: 3.0
+    - name: "left_y"
+      mode: "velocity"
+      vx: 0.0
+      vy: -1.0
+      vz: 0.0
+      yaw_rate: 0.0
+      duration: 3.0
+    - name: "down_z"
+      mode: "velocity"
+      vx: 0.0
+      vy: 0.0
+      vz: 0.5
+      yaw_rate: 0.0
+      duration: 3.0
+    - name: "back_x"
+      mode: "velocity"
+      vx: -1.0
+      vy: 0.0
+      vz: 0.0
+      yaw_rate: 0.0
+      duration: 3.0
+    - name: "diag_xy"
+      mode: "velocity"
+      vx: 0.8
+      vy: 0.8
+      vz: 0.0
+      yaw_rate: 0.0
+      duration: 3.0
+    - name: "diag_xz"
+      mode: "velocity"
+      vx: 0.8
+      vy: 0.0
+      vz: -0.4
+      yaw_rate: 0.0
+      duration: 3.0
+    - name: "diag_yz"
+      mode: "velocity"
+      vx: 0.0
+      vy: -1.8
+      vz: 0.4
+      yaw_rate: 0.0
+      duration: 3.0
+    # - name: "hover_end"
+    #   mode: "hover"
+    #   duration: 3.0
