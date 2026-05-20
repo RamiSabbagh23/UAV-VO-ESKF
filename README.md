@@ -43,7 +43,7 @@ You must download them manually and place them at the paths below:
 
 | File | Source | Place at |
 |---|---|---|
-| `tartanvo_1914.pkl` | [TartanVO releases (CMU AirLab)](https://github.com/castacks/tartanvo/releases) | `models/tartanvo_1914.pkl` |
+| `tartanvo_1914.pkl` | [Azure](https://tartanair.blob.core.windows.net/tartanvo/models/tartanvo_1914.pkl) or [CMU Box](https://cmu.box.com/shared/static/t1a5u4x6dxohl89104dyrsiz42mvq2sz.pkl) | `models/tartanvo_1914.pkl` |
 | `joint_stage2.pt` | Provided separately by the author | `checkpoints/joint_stage2.pt` |
 
 Create the directories if they don't exist:
@@ -76,7 +76,7 @@ Notes:
 
 This project builds on the following works:
 
-- **TartanVO** — Wang et al., CMU AirLab.
+- **TartanVO** — Wang, Wenshan; Hu, Yaoyu; Scherer, Sebastian. CMU AirLab (2020).
   [github.com/castacks/tartanvo](https://github.com/castacks/tartanvo) — BSD 3-Clause License.
   The VO architecture (`TartanVOModel`) and the pretrained optical-flow backbone
   (`tartanvo_1914.pkl`) originate from this work. The model code in this repo is
